@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Portal | Fernway Cycles</title><link rel="stylesheet" href="../style.css"></head><body><header><b>Fernway Cycles</b><a href="signup.html">Book a repair</a></header>
+<main><h1>Create an account to book</h1><p>Next, you choose a repair and a drop-off day.</p><p class="error" id="error" role="alert"></p>
+<form id="f" novalidate><label for="name">Full name</label><input id="name" autocomplete="name"><label for="email">Email</label><input id="email" type="email" autocomplete="email">
+<label for="phone">Phone (optional, so we can text you when your bike is ready)</label><input id="phone" autocomplete="tel"><label for="pw">Password, at least 8 characters</label><input id="pw" type="password">
+<p><input type="checkbox" id="news"> <label for="news" style="display:inline">Send me offers from Fernway</label></p><button>Continue to booking</button></form></main>
+<script>document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim(),m=!v("name")?"Enter your full name.":!/@/.test(v("email"))?"Enter an email address with an @ sign.":v("pw").length<8?"Use a password of at least 8 characters.":"";if(m)document.getElementById("error").textContent=m;else location.href="booking.html"}</script></body></html>

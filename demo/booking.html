@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Booking | Fernway Cycles</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>Fernway Cycles</b></header><main><h1>Book a repair</h1><p class="error" id="error" role="alert"></p>
+<label for="s">Repair type</label><select id="s"><option value="">Choose one</option><option>Full repair</option><option>Brakes only</option></select>
+<p>Drop-off day</p><div class="days" id="days"></div><p class="price">Full repair £32 plus £6 service fee. Total £38.</p><button id="go">Confirm</button></main>
+<script>let day="";for(const d of["Mon 4","Tue 5","Wed 6","Thu 7","Fri 8"]){const e=document.createElement("div");e.className="day";e.textContent=d;e.onclick=()=>{day=d;document.querySelectorAll(".day").forEach(x=>x.classList.toggle("on",x===e))};days.append(e)}
+go.onclick=()=>{if(s.value&&day)location.href="done.html";else error.textContent="Choose a repair type and a drop-off day."}</script></body></html>

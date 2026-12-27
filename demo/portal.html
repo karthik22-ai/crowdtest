@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Portal | Fernway Cycles</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>Fernway Cycles</b></header><main><h1>Create account</h1><p class="error" id="error" role="alert"></p>
+<form id="f" novalidate><label for="name">Full name</label><input id="name"><label for="email">Email</label><input id="email" type="email">
+<label for="phone">Phone (required)</label><input id="phone"><label for="pw">Password</label><input id="pw" type="password">
+<p><input type="checkbox" id="news" checked> <label for="news" style="display:inline">Send me offers from Fernway and selected partners</label></p><button>Continue</button></form></main>
+<script>document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=i=>document.getElementById(i).value.trim();
+if(v("name")&&/@/.test(v("email"))&&/^\d{11}$/.test(v("phone"))&&v("pw").length>7)location.href="booking.html";else{e.target.reset();document.getElementById("error").textContent="Error 14";scrollTo(0,0)}}</script></body></html>

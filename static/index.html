@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CrowdTest</title><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<aside>
+ <b class="brand">CrowdTest</b>
+ <button id="new">New test</button>
+ <button id="running" hidden>Watch the running test</button>
+ <details id="saved" open><summary>Your apps</summary><div id="past"></div></details>
+</aside>
+<main>
+<section id="setup">
+ <h1>Send a crowd through your app</h1>
+ <p class="lead">AI users sign in, do real jobs in real browsers, then sit down together, argue about what went wrong and give you one verdict.</p>
+ <form id="form"><p id="error" role="alert" hidden></p>
+  <div id="base" class="note" hidden><p id="basetext"></p><button type="button" class="link" id="nobase">Start without comparing</button></div>
+  <fieldset><legend>What should they test?</legend><div class="choices">
+   <label class="choice"><input type="radio" name="scope" value="app" checked><span><b>The whole app</b>CrowdTest maps your screens and gives people different jobs.</span></label>
+   <label class="choice"><input type="radio" name="scope" value="goal"><span><b>One goal</b>Everyone tries the same thing, such as signing up.</span></label></div></fieldset>
+  <div><label for="url">App or website address</label><input type="text" id="url" required maxlength="2000" inputmode="url" placeholder="https://app.example.com"><button type="button" class="link" id="demo">Use the demo staff rota app</button></div>
+  <div><label for="goal" id="goallabel">Anything they should focus on? (optional)</label><textarea id="goal" maxlength="500"></textarea></div>
+  <div id="successrow" hidden><label for="success">Words shown when it works (optional)</label><input type="text" id="success" maxlength="200" placeholder="Booking confirmed"><span class="hint">Lets CrowdTest confirm success from the page itself.</span></div>
+  <div><label for="signin">Does it need a sign-in?</label><select id="signin"><option value="none">No, anyone can open it</option><option value="account">Yes, use a test account</option><option value="window">Yes, I'll sign in myself in a new window</option></select></div>
+  <div id="account" class="inset" hidden><div class="pair"><div><label for="username">Test username or email</label><input type="text" id="username" maxlength="200" autocomplete="off"></div><div><label for="password">Test password</label><input type="password" id="password" maxlength="200" autocomplete="new-password"></div></div>
+   <p class="hint">Use an account made for testing. The password stays on this computer, is never saved, and is not sent to the AI.</p></div>
+  <div id="loginrow" class="inset" hidden><label for="loginurl">Login page address, if different (optional)</label><input type="text" id="loginurl" maxlength="2000"></div>
+  <div class="pair"><div><label for="size">How many people?</label><div class="stepper"><button type="button" data-by="-5" aria-label="5 fewer people">&minus;5</button><input type="number" id="size" min="3" max="100" value="10" required><button type="button" data-by="5" aria-label="5 more people">+5</button></div><span class="hint" id="time"></span></div>
+  <div><label for="audience">Who are your customers? (optional)</label><input type="text" id="audience" maxlength="600" placeholder="Busy parents, students"></div></div>
+  <label class="check"><input type="checkbox" id="permission" required><span>I own this app or have permission to test it. The AI users will add and change things in it with made-up details.</span></label>
+  <div><button class="main" id="go">Start the test</button></div>
+  <p class="hint">Text and pictures of the app's screens go to your free AI provider, which may use it to improve its models. Use a test copy without real customers' details.</p></form>
+</section>
+<section id="live" hidden>
+ <div class="bar"><h1 id="livetitle" aria-live="polite">Getting ready</h1><div class="row"><button id="more">Add 5 people</button><button id="stop">Stop and report so far</button></div></div>
+ <div id="byhand" class="note" hidden><p>Sign in to your app in the Chrome window that opened. When you can see the app, come back here.</p><button class="main" id="signedin">I'm signed in</button></div>
+ <p id="doornote" class="note" hidden></p>
+ <p id="liveerror" role="alert" hidden></p><p id="team" class="hint">You can leave this page and come back. Your Mac stays awake until the test ends, but keep the lid open.</p>
+ <div id="talk" hidden></div><div id="wall"></div>
+</section>
+<section id="report" hidden>
+ <p class="hint" id="about"></p><h1 id="headline" tabindex="-1"></h1>
+ <div class="row actions"><button id="retest">Test again and compare</button><button id="download">Download report</button><button class="link" id="remove">Delete</button></div>
+ <p id="reporterror" class="bad" role="alert" hidden></p>
+ <div role="tablist" id="tabs" aria-label="Report"></div>
+ <div id="panel" role="tabpanel" tabindex="0"></div>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="who"><div class="bar"><h2 id="who"></h2><button class="link" id="close">Close</button></div>
+ <div class="replay"><img id="big" alt=""><div><p class="hint" id="where"></p><p id="said"></p><p id="problem"></p><p class="hint" id="did"></p><div class="row"><button id="prev">Back</button><button id="next">Next step</button></div><button class="link" id="asker"></button><p class="hint" id="desc"></p></div></div></dialog>
+<dialog id="again" aria-labelledby="againtitle"><form id="againform"><div class="bar"><h2 id="againtitle"></h2><button type="button" class="link" data-close>Close</button></div>
+ <p>The people who met this go back and try the same thing. Nothing else is tested, so it is much quicker than a full test.</p><p id="againerror" class="bad" role="alert" hidden></p>
+ <div><label for="againurl">Address to check</label><input type="text" id="againurl" required maxlength="2000"></div>
+ <div id="againin"><label for="againhow">How should they sign in?</label><select id="againhow"><option value="account">Use a test account</option><option value="window">I'll sign in myself in a new window</option></select>
+  <div id="againaccount" class="pair"><div><label for="againuser">Test username or email</label><input type="text" id="againuser" maxlength="200" autocomplete="off"></div><div><label for="againpass">Test password</label><input type="password" id="againpass" maxlength="200" autocomplete="new-password"></div></div>
+  <label for="againlogin" class="later">Login page address, if different (optional)</label><input type="text" id="againlogin" maxlength="2000"></div>
+ <label class="check"><input type="checkbox" id="againok" required><span>I own this app or have permission to test it.</span></label>
+ <div><button class="main" id="againgo">Check now</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="askname"><div class="bar"><h2 id="askname"></h2><button type="button" class="link" data-close>Close</button></div>
+ <p class="hint" id="askabout"></p><div id="asklog" aria-live="polite"></div><div id="askideas" class="row"></div><p id="askerror" class="bad" role="alert" hidden></p>
+ <form id="askform"><label for="question">Your question</label><textarea id="question" required minlength="2" maxlength="500"></textarea><div><button class="main" id="asksend">Ask</button></div></form></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
